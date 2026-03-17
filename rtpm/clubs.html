@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<body style="background: linear-gradient(135deg,#ffe4f2,#ffc0e6,#ff9bd5); margin:0; font-family:Arial; text-align:center;">
+ <header style="display:flex; background: linear-gradient(135deg, #ffe4f2, #ffc0e6, #ff9bd5);
+font-family: Arial, sans-serif; align-items:center; justify-content:space-between; background-color:rgb(255, 255, 255); padding:10px; position:fixed; top:0; left:0; width:100%; z-index:1000;">
+
+<div style="display:flex; align-items:center; gap:10px;">
+    <img src="logoRTPM.png" width="80">
+    <div>
+        <h2 style="margin:0;">RTPM-DSHS</h2>
+        <h3 style="margin:0;">Dumaguete Science High School</h3>
+    </div>
+</div>
+<div>
+<button style="
+background: linear-gradient(45deg, #ff7eb9, #ff4fa3);
+color: white;
+padding: 12px 25px;
+font-size: 16px;
+border: none;
+border-radius: 25px;
+box-shadow: 0 5px 15px rgba(255, 105, 180, 0.6);
+cursor: pointer;
+font-weight: bold;
+"><a href="index.html">Home</a>
+</button>
+<button style="
+background: linear-gradient(45deg, #ff7eb9, #ff4fa3);
+color: white;
+padding: 12px 25px;
+font-size: 16px;
+border: none;
+border-radius: 25px;
+box-shadow: 0 5px 15px rgba(255, 105, 180, 0.6);
+cursor: pointer;
+font-weight: bold;
+"><a href="about.html">About</a>
+</button>
+<button style="
+background: linear-gradient(45deg, #ff7eb9, #ff4fa3);
+color: white;
+padding: 12px 25px;
+font-size: 16px;
+border: none;
+border-radius: 25px;
+box-shadow: 0 5px 15px rgba(255, 105, 180, 0.6);
+cursor: pointer;
+font-weight: bold;
+"><a href="programs.html">Programs</a>
+</button>
+<button style="
+background: linear-gradient(45deg, #ff7eb9, #ff4fa3);
+color: white;
+padding: 12px 25px;
+font-size: 16px;
+border: none;
+border-radius: 25px;
+box-shadow: 0 5px 15px rgba(255, 105, 180, 0.6);
+cursor: pointer;
+font-weight: bold;
+"><a href="clubs.html">Clubs</a>
+</button>
+<button style="background: linear-gradient(45deg, #ff7eb9, #ff4fa3);
+color: white;
+padding: 12px 25px;
+font-size: 16px;
+border: none;
+border-radius: 25px;
+box-shadow: 0 5px 15px rgba(255, 105, 180, 0.6);
+cursor: pointer;
+font-weight: bold;
+"><a href="contact.html">Contact</a>
+</button>
+<button style="
+background: linear-gradient(45deg, #ff7eb9, #ff4fa3);
+color: white;
+padding: 12px 25px;
+font-size: 16px;
+border: none;
+border-radius: 25px;
+box-shadow: 0 5px 15px rgba(255, 105, 180, 0.6);
+cursor: pointer;
+font-weight: bold;
+"><a href="developers.html">Developers</a>
+</button>
+</div>
+</header>
+<br><br><br><br><br><br><br>
+</body> 
+
+<h1 style="color:#d63384; margin-top:50px;">Find Your Club</h1>
+
+<input type="text" id="search" placeholder="Type a club name..." 
+style="padding:10px; border-radius:25px; border:none; width:300px; margin-top:20px;">
+
+<div id="results" style="margin-top:30px; display:flex; flex-direction:column; align-items:center; gap:15px;"></div>
+
+<script>
+const clubs = [
+  {name:"Youth for the Environment Schools Education", desc:"Promotes environmental awareness and projects.", img:"yes o.jpg", link:"yese.html"},
+  {name:"Araling Panlipunan", desc:"Explores history, culture, and social studies.", img:"alapaap.jpg", link:"ap.html"},
+  {name:"Duscian Artisan in Motion", desc:"Creative arts, crafts, and performances.", img:"aim.jpg", link:"artisan.html"},
+  {name:"Duscian Marching Band", desc:"Performs in school events and competitions.", img:"dmb.jpg", link:"try.html"},
+  {name:"Museon", desc:"Explores music, songs, instrument.", img:"museon.jpg", link:"museon.html"},
+  {name:"Equilibrium", desc:"Focuses on dancing, wellness, balance, and mindfulness.", img:"equi.jpg", link:"equilibrium.html"},
+  {name:"Duscian Emergency Medical Services", desc:"Healthcare and medical knowledge activities.", img:"dems.jpg", link:"dems.html"},
+  {name:"Duscian Multimedia Creatives", desc:"Video, graphic design, and digital arts.", img:"dm.jpg", link:"multimedia.html"},
+  {name:"Elysian", desc:"Literature, creative writing, and poetry.", img:"elysian.jpg", link:"elysian.html"},
+  {name:"Pink Panthers (Sport)", desc:"Sports club focusing on athletic activities.", img:"pp.jpg", link:"pinkpanthers.html"},
+  {name:"Campus Youth Ministry (Religion)", desc:"Religious activities and spiritual growth.", img:"cym.jpg", link:"cym.html"},
+  {name:"Duscian Boy Scouts", desc:"Outdoor activities, leadership, and community service.", img:"dbs.jpg", link:"scouts.html"},
+  {name:"Euclidean Mathematics Club", desc:"For students who love math and problem-solving.", img:"math.jpg", link:"mathclub.html"},
+  {name:"Duscian Robotics", desc:"Learn programming and build robots.", img:"rob.jpg", link:"robotics.html"},
+  {name:"Duscian Girl Scouts", desc:"Outdoor activities, leadership, and community service.", img:"gs.jpg", link:"scouts.html"}
+];
+
+const resultsDiv = document.getElementById("results");
+const searchInput = document.getElementById("search");
+
+searchInput.addEventListener("input", () => {
+  const query = searchInput.value.toLowerCase();
+  resultsDiv.innerHTML = "";
+
+  const filtered = clubs.filter(club => club.name.toLowerCase().includes(query));
+
+  if(filtered.length === 0 && query !== ""){
+    resultsDiv.innerHTML = "<p style='color:white;'>No clubs found.</p>";
+  }
+
+  filtered.forEach(club => {
+    const card = document.createElement("div");
+    card.style.cssText = "background:white; padding:15px; border-radius:15px; width:320px; opacity:0; transform:translateY(20px); transition:0.5s; display:flex; align-items:center; gap:10px;";
+    
+    card.innerHTML = `
+      <a href="${club.link}">
+        <img src="${club.img}" style="width:60px; height:60px; border-radius:10px;">
+      </a>
+      <div>
+        <h3 style="margin:0; color:#d63384;">${club.name}</h3>
+        <p style="margin:5px 0 0 0;">${club.desc}</p>
+      </div>
+    `;
+    
+    resultsDiv.appendChild(card);
+
+    setTimeout(() => {
+      card.style.opacity = "1";
+      card.style.transform = "translateY(0)";
+    }, 50);
+  });
+});
+</script>
+
+<a href="clubs2.html" style="display:inline-block; margin-top:30px; padding:10px 20px; background: linear-gradient(45deg, #ff7eb9, #ff4fa3); color:white; border:none; border-radius:25px; box-shadow:0 5px 15px rgba(255, 105, 180, 0.6); text-decoration:none; font-weight:bold;">View All Clubs</a>
+
+
+
+
+
